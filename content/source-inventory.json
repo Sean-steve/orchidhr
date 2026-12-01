@@ -1,0 +1,205 @@
+{
+  "capturedOn": "2026-12-01",
+  "source": "https://orchidhr.co.ke",
+  "scope": "Public content summaries and observed legacy URLs; not a raw backup.",
+  "company": {
+    "name": "OrchidHR Outsourcing",
+    "founded": 2010,
+    "source": "https://orchidhr.co.ke/hr-outsourcing-2/",
+    "positioning": "Kenyan HR consultancy serving Eastern Africa with HR advisory, outsourced operations, payroll and recruitment, supported by technology.",
+    "missionSummary": "Innovative people solutions that help organisations succeed.",
+    "differentiators": [
+      "People-centred service",
+      "Technology-enabled delivery",
+      "Discretion and reliability",
+      "Kenyan expertise with regional reach",
+      "Established experience",
+      "Flexible and transparent pricing"
+    ],
+    "impact": {
+      "source": "https://orchidhr.co.ke/",
+      "businessesSupported": "50+",
+      "professionalsPlaced": "500+",
+      "regionalReach": "Kenya, East and West Africa",
+      "requiresManagementConfirmation": true
+    }
+  },
+  "services": [
+    {
+      "title": "HR Outsourcing",
+      "legacyPath": "/hr-outsourcing/",
+      "source": "https://orchidhr.co.ke/hr-outsourcing/",
+      "summary": "Compliance, recruitment and onboarding, HR records and benefits, leave and disciplinary administration, payroll support, performance, training, employee relations and strategic consulting.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "HR Audit",
+      "legacyPath": "/hr-audit/",
+      "source": "https://orchidhr.co.ke/hr-audit/",
+      "summary": "Review policies, employment contracts, job descriptions, onboarding and risks involving labour compliance, leave, discipline and data protection; actionable recommendations.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Recruitment",
+      "legacyPath": "/recruitment/",
+      "source": "https://orchidhr.co.ke/recruitment/",
+      "summary": "Three engagement models: success-fee placements with replacement guarantee, fixed-fee project recruitment, and recruitment process outsourcing covering the hiring lifecycle.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Payroll Outsourcing",
+      "legacyPath": "/payroll-outsourcing/",
+      "source": "https://orchidhr.co.ke/payroll-outsourcing/",
+      "summary": "Bronze: calculations and statutory deductions. Silver: employee payments, payslips and additional remittance options. Gold: full payroll administration and compliance support.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Manpower Outsourcing",
+      "legacyPath": "/manpower-outsourcing/",
+      "source": "https://orchidhr.co.ke/manpower-outsourcing/",
+      "summary": "Skilled and unskilled, technical and corporate staffing, short- and long-term, including transition of existing teams. Bronze: offsite HR officer, recruitment, performance and monthly reports. Silver: onsite officer, recruitment of up to half the workforce, performance, silver payroll and monthly reports. Gold: dedicated generalist and project leader, screening, development, restructuring and advisory, safety support, weekly reports, HRIS and gold payroll.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "On-Demand Services",
+      "legacyPath": "/on-demand-services/",
+      "source": "https://orchidhr.co.ke/on-demand-services/",
+      "summary": "Flexible offsite HR department for smaller or growing businesses: describe the need, receive an upfront quote or service menu, and engage specialist support as needed.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Background Checks",
+      "legacyPath": "/orchid-hr-background-check-proposal/",
+      "source": "https://orchidhr.co.ke/orchid-hr-background-check-proposal/",
+      "summary": "Role-relevant verification of identity, education, employment, references, criminal history, credit, driving, public social media, health/drug testing, professional credentials and directorships where lawful and appropriate. Consent, legal basis and sensitive-data handling require approval.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Employer of Record",
+      "legacyPath": "/employer-of-record/",
+      "source": "https://orchidhr.co.ke/employer-of-record/",
+      "summary": "Kenya-focused EOR for organisations hiring without a local entity; employment contracts, onboarding, statutory payroll, leave, records, benefits, employee relations and lifecycle support.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    },
+    {
+      "title": "Casual Labour Management",
+      "legacyPath": "/casual-labor-management/",
+      "source": "https://orchidhr.co.ke/casual-labor-management/",
+      "summary": "Temporary workforce sourcing and deployment, shifts and attendance, wage processing, documentation, compliance and reporting for manufacturing, logistics, retail, construction and events.",
+      "status": "summary-captured",
+      "publicationApproved": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "Home",
+      "legacyPath": "/",
+      "source": "https://orchidhr.co.ke/",
+      "status": "reviewed"
+    },
+    {
+      "title": "About",
+      "legacyPath": "/hr-outsourcing-2/",
+      "source": "https://orchidhr.co.ke/hr-outsourcing-2/",
+      "status": "reviewed"
+    },
+    {
+      "title": "Job board",
+      "legacyPath": "/job-openings/",
+      "source": "https://orchidhr.co.ke/job-openings/",
+      "status": "identified"
+    },
+    {
+      "title": "Casual labour careers",
+      "legacyPath": "/casual-laborers-careers/",
+      "source": "https://orchidhr.co.ke/casual-laborers-careers/",
+      "status": "not retrieved"
+    },
+    {
+      "title": "Off the Record",
+      "legacyPath": "/off-the-record/",
+      "source": "https://orchidhr.co.ke/off-the-record/",
+      "status": "index identified"
+    },
+    {
+      "title": "Contact",
+      "legacyPath": "/contact/",
+      "source": "https://orchidhr.co.ke/contact/",
+      "status": "search excerpt only"
+    },
+    {
+      "title": "Get a Quote",
+      "legacyPath": "/get-quote/",
+      "source": "https://orchidhr.co.ke/get-quote/",
+      "status": "not retrieved"
+    }
+  ],
+  "contacts": {
+    "email": "info@orchidhr.co.ke",
+    "postal": "PO Box 26215-00504",
+    "phoneCandidates": [
+      {
+        "value": "+254723175579",
+        "source": "https://orchidhr.co.ke/contact/"
+      },
+      {
+        "value": "+254797884678",
+        "source": "https://orchidhr.co.ke/hr-audit/"
+      }
+    ],
+    "approvedPhone": null
+  },
+  "assets": [
+    {
+      "role": "Existing logo",
+      "source": "https://orchidhr.co.ke/wp-content/uploads/2025/07/cropped-6.png-Orchid-logo-155x52.webp",
+      "status": "public image located, binary not archived; obtain approved master"
+    }
+  ],
+  "editorial": {
+    "source": "https://orchidhr.co.ke/off-the-record/",
+    "titles": [
+      "5 Signs Your Business Is Ready to Outsource HR",
+      "Job Interview Follow Up Tips That Actually Work",
+      "Why More Kenyan Businesses Are Outsourcing HR in 2026",
+      "Why Strategic HR Management Matters for Growing Businesses in Kenya"
+    ],
+    "status": "index only; archive incomplete"
+  },
+  "jobExamples": [
+    {
+      "title": "Digital Marketer and Content Creator",
+      "source": "https://orchidhr.co.ke/careers-powered-by-orchidhr/digital-marketer-and-content-creator/",
+      "observedDeadline": "2026-12-10",
+      "publish": false
+    },
+    {
+      "title": "Field Sales Representative",
+      "source": "https://orchidhr.co.ke/careers-powered-by-orchidhr/field-sales-representative/",
+      "publish": false
+    },
+    {
+      "title": "Sales Manager",
+      "source": "https://orchidhr.co.ke/careers-powered-by-orchidhr/sales-manager/",
+      "publish": false
+    }
+  ],
+  "gaps": [
+    "Sitemap unavailable during review",
+    "Full job and article archive and pagination",
+    "Official logo master and brand standards",
+    "Approved photography and client logo usage",
+    "Contact and quote form destinations",
+    "Privacy notices and consent",
+    "Complete SEO metadata and redirect inventory",
+    "Social and WhatsApp destinations"
+  ]
+}
