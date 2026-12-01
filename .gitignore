@@ -1,0 +1,8 @@
+.capture/
+.env
+.env.*
+!.env.example
+__pycache__/
+node_modules/
+.next/
+dist/
