@@ -47,7 +47,7 @@ def safe_url(base, value):
 class LocalRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = safe_url(req.full_url, newurl)
-        if target is None: raise ValueError("Disallowed redirect")
+        if target is None or target != req.full_url: raise ValueError("Redirect requires manual review")
         return super().redirect_request(req, fp, code, msg, headers, target)
 
 opener = build_opener(LocalRedirect())
