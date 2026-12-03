@@ -7,7 +7,7 @@ The project owner supplied the current OrchidHR Outsourcing logo on 2026-12-03 a
 - Format: transparent WebP, 638 × 214 pixels.
 - SHA-256: `344921692eda0debc79401b1a086033018e88a582ca21db6fc67dbb762ec4e1a`
 - Intended local repository destination: `public/brand/orchidhr-logo.webp`.
-- Binary upload is pending; this record is not the logo file itself. Preserve the supplied original and use a local copy rather than an external hotlink.
+- The site now includes `public/brand/orchidhr-logo.png`, a cropped, resized and palette-optimized preview derivative of the supplied artwork. The exact original WebP is still pending in Git; placing it at the intended path makes the build use it automatically. Preserve the supplied master for production.
 
 ## Palette
 Sampled representative opaque pixels from the supplied logo: sage green `#77876B` (119, 135, 107) and muted grey-green `#6A716D` (106, 113, 109). These are image-derived approximations, not formal brand guidelines.
