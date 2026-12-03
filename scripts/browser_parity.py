@@ -17,6 +17,14 @@ with sync_playwright() as p:
         page.on("pageerror",lambda e: print("Page error:",e))
         page.goto(base+"/",wait_until="domcontentloaded")
         page.locator("h1").wait_for()
+        hero=page.locator(".hero-seamless")
+        assert hero.count()==1
+        assert page.locator(".hero-photo img").evaluate("(im)=>im.complete && im.naturalWidth>0") if page.locator(".hero-photo img").evaluate("(im)=>im.complete") else page.locator(".hero-photo img").evaluate("(im)=>im.decode().then(()=>im.naturalWidth>0)")
+        assert page.locator(".hero-photo").evaluate("(el)=>getComputedStyle(el).clipPath.startsWith(\"ellipse\")")
+        assert page.locator(".hero-media").evaluate("(el)=>getComputedStyle(el).borderRadius===\"0px\"")
+        assert page.locator(".hero-copy .actions a").count()==2
+        assert page.locator(".client-logo-grid img").count()==23
+        page.screenshot(path=str(out/(name+"-hero.png")),timeout=30000)
         assert page.locator("h1").count()==1
         assert page.locator(".logo").first.evaluate("(img)=>img.complete && img.naturalWidth>0")
         assert page.locator("body").evaluate("(el)=>el.scrollWidth <= innerWidth+2"),name+" homepage horizontal overflow"
