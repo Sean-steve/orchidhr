@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+!.env.example
+.capture
+dist
+__pycache__
+**/__pycache__
+backend/staticfiles
+node_modules
