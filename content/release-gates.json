@@ -1,0 +1,78 @@
+{
+  "reviewed": "2026-12-03",
+  "release": "staging-only",
+  "required": [
+    {
+      "phase": "ORC-P01",
+      "item": "Homepage and approved client showcase",
+      "status": "blocked",
+      "evidence": "Benefits and advantages implemented; client-logo identities and media not verified."
+    },
+    {
+      "phase": "ORC-P02",
+      "item": "Company history, mission and messaging",
+      "status": "implemented",
+      "evidence": "Reviewed public source; management wording approval outstanding."
+    },
+    {
+      "phase": "ORC-P03",
+      "item": "Nine full service pages",
+      "status": "implemented",
+      "evidence": "Expanded source-derived service scopes and benefits; final company approval outstanding."
+    },
+    {
+      "phase": "ORC-P04",
+      "item": "Payroll and manpower packages",
+      "status": "implemented",
+      "evidence": "Three package cards for each service; no invented pricing."
+    },
+    {
+      "phase": "ORC-P05",
+      "item": "Media archive, exact original logo and licensed images",
+      "status": "blocked",
+      "evidence": "Optimised logo derivative stored; raw WebP, client logos and complete photo archive not captured."
+    },
+    {
+      "phase": "ORC-P06",
+      "item": "Complete professional and casual vacancy archive",
+      "status": "blocked",
+      "evidence": "Ten sourced previews plus PostgreSQL boards and filters; remaining pagination and casual listing data not recovered."
+    },
+    {
+      "phase": "ORC-P07",
+      "item": "Secure applications and CV operations",
+      "status": "blocked",
+      "evidence": "Backend code and synthetic tests implemented; production scanner, privacy notice, retention, access and real submission tests required."
+    },
+    {
+      "phase": "ORC-P08",
+      "item": "Complete Off the Record archive",
+      "status": "blocked",
+      "evidence": "Featured story and CMS draft import; approved full article bodies and media not migrated."
+    },
+    {
+      "phase": "ORC-P09",
+      "item": "Contact, quotes, support and delivery",
+      "status": "blocked",
+      "evidence": "Existing contact routes, WhatsApp and quote process preserved; new backend forms and outbox implemented; SMTP and existing support vendor unverified."
+    },
+    {
+      "phase": "ORC-P10",
+      "item": "Authenticated administration and CMS",
+      "status": "blocked",
+      "evidence": "Django admin, roles, jobs, articles, page supplements, applications and enquiries implemented; hosting, accounts, MFA, operational tests and staff training pending."
+    },
+    {
+      "phase": "ORC-P11",
+      "item": "Legacy SEO, redirects and production indexing",
+      "status": "blocked",
+      "evidence": "Known routes preserved; full old URL inventory, metadata, analytics and redirect/canonical approval pending."
+    },
+    {
+      "phase": "ORC-P12",
+      "item": "Parity certification",
+      "status": "blocked",
+      "evidence": "Automated public and PostgreSQL tests passed on earlier commit; browser, security, acceptance, backup/restore and final migration evidence outstanding."
+    }
+  ]
+}
