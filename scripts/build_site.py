@@ -69,6 +69,8 @@ def main():
     if DIST.exists(): shutil.rmtree(DIST)
     shutil.copytree(ROOT / "site/assets", DIST / "assets")
     (DIST/"brand").mkdir()
+    if (ROOT/"public/media").is_dir():
+        shutil.copytree(ROOT/"public/media",DIST/"media")
     shutil.copyfile(ROOT/"public/brand/orchidhr-logo.png", DIST/"brand/orchidhr-logo.png")
     # Prefer the exact owner-supplied original when available.
     original=ROOT/"public/brand/orchidhr-logo.webp"

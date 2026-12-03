@@ -7,6 +7,16 @@ from zoneinfo import ZoneInfo
 def install(m):
     d=json.loads((m.ROOT/"content/parity.json").read_text())
     jobs=d["jobs"]
+    manifest_path=m.ROOT/"content/media-manifest.json"
+    media=json.loads(manifest_path.read_text()) if manifest_path.exists() else {"clients":[],"photos":[]}
+    photos={p["id"]:p for p in media["photos"]}
+    def photo(p,key,cls="service-photo"):
+        row=photos.get(key)
+        if not row:return ""
+        return f'<img class="{cls}" src="{p}{m.esc(row["path"])}" alt="{m.esc(row["alt"])}" width="{row["width"]}" height="{row["height"]}" loading="lazy" decoding="async">'
+    def client_gallery(p):
+        if not media["clients"]:return ""
+        return '<div class="client-logo-grid" aria-label="Client logos from the existing website">'+''.join(f'<div class="client-logo-card"><img src="{p}{m.esc(row["path"])}" width="{row["width"]}" height="{row["height"]}" alt="{m.esc(row["alt"])}" loading="lazy" decoding="async"></div>' for row in media["clients"])+'</div>'
     dates=["2026-12-10","2026-12-15","2026-12-10","2026-11-20","2026-11-04","2026-10-27","2026-10-12","2026-10-15","2026-11-04","2026-11-04"]
     cats=["Design","Sales","Marketing","Legal","Sales","Sales","Legal","Healthcare","Finance","Sales"]
     summaries=[
@@ -47,7 +57,12 @@ def install(m):
         extra+='<section class="wrap section"><p class="eyebrow">Our clients</p><h2>Supporting businesses across sectors.</h2><p class="lead">From growing organisations to established employers, our work spans Kenya and the wider region.</p>'+btn("Explore our existing client showcase",base+"/#clients",True)+'</section>'
         # No invented client names or logos. Link to the live homepage while the archive is incomplete.
         extra=extra.replace(base+"/#clients",base+"/")
-        return old_home(p).replace('<section class="wrap audience">',extra+'<section class="wrap audience">',1).replace('Insights on people, work<br>and the future of HR.','Workplace stories.<br>Human experiences.').replace('HR insights · 01','HR insights · 01')
+        if media["clients"]:
+            extra=extra.replace(btn("Explore our existing client showcase",base+"/",True),client_gallery(p))
+        page=old_home(p)
+        if photos.get('meeting'):
+            page=page.replace(m.PHOTO,p+photos['meeting']['path'])
+        return page.replace('<section class="wrap audience">',extra+'<section class="wrap audience">',1).replace('Insights on people, work<br>and the future of HR.','Workplace stories.<br>Human experiences.').replace('HR insights · 01','HR insights · 01')
     def about(p):
         a=d["about"]
         return heading("People first. Business focused.",a["story"],"Who we are")+'<section class="wrap section"><div class="parity-grid">'+''.join('<article class="parity-tile"><h2>'+esc(t)+'</h2><p>'+esc(s)+'</p></article>' for t,s in [("Who we are",a["who"]),("Our mission",a["mission"]),("What we do","HR consulting, recruitment, payroll, workforce management and specialist advisory support.")])+'</div></section><section class="wrap section"><h2>Why choose OrchidHR?</h2>'+tiles(d["homepage"]["principles"])+'</section><section class="wrap section"><h2>Explore our solutions</h2>'+m.cards(p)+'</section>'+m.cta(p)
@@ -55,6 +70,8 @@ def install(m):
         row=next(x for x in d["services"] if x["path"]==s["legacyPath"])
         def render(p):
             out=heading(s["title"],m.short[m.services.index(s)],"Our solutions")
+            key={"/hr-outsourcing/":"professional","/hr-audit/":"audit","/recruitment/":"team","/payroll-outsourcing/":"documents","/manpower-outsourcing/":"manufacturing","/on-demand-services/":"professional","/orchid-hr-background-check-proposal/":"audit","/employer-of-record/":"meeting","/casual-labor-management/":"manufacturing"}.get(s['legacyPath'])
+            if key in photos:out+='<div class="wrap media-feature">'+photo(p,key)+'</div>'
             out+='<section class="wrap section parity-section"><p class="eyebrow">Service overview</p><h2>Support designed around your business.</h2><p class="lead">'+esc(s["summary"])+'</p>'
             if row.get("sections"):
                 out+='<div class="parity-grid">'+''.join(group(t,items) for t,items in row["sections"])+'</div>'
