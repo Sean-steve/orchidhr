@@ -91,4 +91,8 @@ def main():
             f.write_text(f.read_text(encoding="utf-8").replace("brand/orchidhr-logo.png","brand/orchidhr-logo.webp").replace('width="232" height="93"','width="638" height="214"'),encoding="utf-8")
     print("Built",len(list(DIST.rglob("index.html"))),"pages to",DIST)
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import sys
+    from parity_site import install
+    install(sys.modules[__name__])
+    main()

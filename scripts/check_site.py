@@ -15,7 +15,7 @@ class Audit(HTMLParser):
         for key in ("href","src"):
             if key in a: self.urls.append(a[key])
 pages=list(dist.rglob("index.html"))
-assert len(pages)==18, f"Expected 18 pages, got {len(pages)}"
+assert len(pages)==31, f"Expected 31 pages, got {len(pages)}"
 errors=[]
 for f in pages:
     a=Audit(); a.feed(f.read_text(encoding="utf-8"))
