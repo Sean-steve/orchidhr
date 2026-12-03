@@ -17,12 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/orc-01-content-inventory
+          ref: 76069085258e9b396f7e1389061af7d1b40e8b5e
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python scripts/build_site.py
       - run: python scripts/check_site.py
+      - run: python scripts/check_parity.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
