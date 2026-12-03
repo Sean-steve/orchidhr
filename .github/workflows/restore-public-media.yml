@@ -2,7 +2,7 @@ name: Restore reviewed public media
 on:
   push:
     branches: ['feature/orc-01-content-inventory']
-    paths: ['scripts/restore_public_media.py','.github/workflows/restore-public-media.yml']
+    paths: ['scripts/restore_public_media.py','.github/workflows/restore-public-media.yml','scripts/build_site.py','scripts/check_media.py']
   workflow_dispatch:
 permissions:
   contents: write

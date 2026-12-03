@@ -20,7 +20,7 @@ def esc(x): return escape(str(x), quote=True)
 def href(prefix, path): return prefix + path.lstrip("/") if path != "/" else prefix
 def icon(i): return f'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="{icons[i]}"/></svg>'
 def btn(label, url, secondary=False): return f'<a class="btn{" btn-outline" if secondary else ""}" href="{esc(url)}">{esc(label)} <span aria-hidden="true">↗</span></a>'
-def logo(p): return f'<img class="logo" src="{p}brand/orchidhr-logo.png" width="232" height="93" alt="OrchidHR Outsourcing">'
+def logo(p): return f'<img class="logo" src="{p}brand/orchidhr-logo.webp" width="638" height="214" alt="OrchidHR Outsourcing">'
 def nav(p):
     return f'<header class="header"><div class="wrap nav"><a href="{p}" aria-label="OrchidHR home">{logo(p)}</a><button class="nav-toggle" aria-expanded="false" aria-controls="navlinks">Menu</button><nav id="navlinks" aria-label="Main navigation"><a href="{p}hr-outsourcing-2/">About</a><details><summary>Solutions</summary><div class="dropdown">{"".join(f"<a href=\"{href(p,s["legacyPath"])}\">{esc(s["title"])}</a>" for s in services)}<a href="{p}solutions/">All solutions</a></div></details><a href="{p}industries/">Industries</a><a href="{p}job-openings/">Careers</a><a href="{p}off-the-record/">Insights</a><a href="{p}contact/">Contact</a>{btn("Get a quote", p+"get-quote/")}</nav></div></header>'
 def footer(p):
@@ -71,11 +71,8 @@ def main():
     (DIST/"brand").mkdir()
     if (ROOT/"public/media").is_dir():
         shutil.copytree(ROOT/"public/media",DIST/"media")
-    shutil.copyfile(ROOT/"public/brand/orchidhr-logo.png", DIST/"brand/orchidhr-logo.png")
-    # Prefer the exact owner-supplied original when available.
     original=ROOT/"public/brand/orchidhr-logo.webp"
-    if original.exists():
-        shutil.copyfile(original,DIST/"brand/orchidhr-logo.webp")
+    shutil.copyfile(original,DIST/"brand/orchidhr-logo.webp")
     page("HR outsourcing and workforce solutions", "HR, payroll and recruitment solutions across Eastern Africa.", "/", home)
     page("About us","People-first HR consulting.","/hr-outsourcing-2/",about)
     page("Our solutions","Explore nine HR and workforce services.","/solutions/",lambda p: heading("Comprehensive people solutions","Find the support your organisation needs.","Our solutions")+'<section class="wrap section">'+cards(p)+'</section>'+cta(p))
