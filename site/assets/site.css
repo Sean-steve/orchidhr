@@ -84,3 +84,7 @@
  .hero-seamless .hero-media{height:290px}
  .hero-seamless .media-caption{bottom:36px;right:14px;max-width:calc(100% - 28px);font-size:.82rem}
 }
+
+/* Keep the hero's copy clear of the photo on ultrawide displays. */
+@media(min-width:1101px){.hero-seamless .hero-grid{width:min(1520px,calc(100% - 96px))}}
+@media(min-width:821px) and (max-width:1100px){.hero-seamless .hero-grid{width:calc(100% - 48px)}}
