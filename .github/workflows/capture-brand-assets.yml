@@ -1,0 +1,25 @@
+name: Recover public brand assets
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/orc-01-content-inventory']
+    paths: ['scripts/capture_brand_assets.py','.github/workflows/capture-brand-assets.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 pillow
+      - run: python scripts/capture_brand_assets.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-brand-assets-review
+          path: .capture/media/
+          if-no-files-found: warn
