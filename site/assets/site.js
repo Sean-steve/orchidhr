@@ -1,0 +1,7 @@
+document.documentElement.classList.add('js');
+const toggle=document.querySelector('.nav-toggle');
+const nav=document.querySelector('#navlinks');
+if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');document.querySelectorAll('nav details[open]').forEach(d=>d.removeAttribute('open'));toggle.focus();}});}
+document.addEventListener('click',e=>{document.querySelectorAll('nav details[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open');});});
+
+(()=>{const search=document.querySelector('#job-search'),category=document.querySelector('#job-category'),state=document.querySelector('#job-state'),grid=document.querySelector('#vacancies');if(!search||!category||!state||!grid)return;const rows=[...grid.querySelectorAll('.vacancy')];function filter(){let count=0;const term=search.value.trim().toLowerCase();rows.forEach(row=>{const show=(!term||row.textContent.toLowerCase().includes(term))&&(!category.value||row.dataset.category===category.value)&&(!state.value||row.dataset.state===state.value);row.hidden=!show;if(show)count++;});document.querySelector('#job-count').textContent=count+' matching listing'+(count===1?'':'s');document.querySelector('#job-empty').hidden=count!==0;}search.addEventListener('input',filter);category.addEventListener('change',filter);state.addEventListener('change',filter);filter();})();

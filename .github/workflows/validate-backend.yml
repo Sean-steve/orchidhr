@@ -1,0 +1,40 @@
+name: Validate recruitment and CMS backend
+on:
+  push:
+    branches: ['feature/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: orchidhr
+          POSTGRES_USER: orchidhr
+          POSTGRES_PASSWORD: synthetic-ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U orchidhr -d orchidhr"
+          --health-interval 5s --health-timeout 3s --health-retries 12
+    env:
+      APP_ENV: test
+      DJANGO_SECRET_KEY: synthetic-ci-key-not-for-production-12345678
+      POSTGRES_DB: orchidhr
+      POSTGRES_USER: orchidhr
+      POSTGRES_PASSWORD: synthetic-ci-only-password
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_PORT: "5432"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: python scripts/build_site.py && python scripts/check_site.py
+      - run: python backend/manage.py check
+      - run: python backend/manage.py makemigrations --check --dry-run
+      - run: python backend/manage.py migrate --noinput
+      - run: python backend/manage.py test portal -v 2

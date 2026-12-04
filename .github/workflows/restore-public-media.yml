@@ -1,0 +1,40 @@
+name: Restore reviewed public media
+on:
+  push:
+    branches: ['feature/orc-01-content-inventory']
+    paths: ['scripts/restore_public_media.py','.github/workflows/restore-public-media.yml','scripts/build_site.py','scripts/check_media.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: restore-orchidhr-public-media
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/feature/orc-01-content-inventory'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 pillow
+      - run: python scripts/restore_public_media.py
+      - run: python scripts/build_site.py && python scripts/check_site.py && python scripts/check_parity.py && python scripts/check_media.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orchidhr-media-review
+          path: .capture/media-review/
+          if-no-files-found: warn
+      - name: Commit recovered assets only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/media content/media-manifest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Restore existing OrchidHR public client logos and photography"
+          git push origin HEAD:refs/heads/feature/orc-01-content-inventory
